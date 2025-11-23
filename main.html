@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cuál es tu favorito?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-bg">
+    <header>
+        <div class="header-content">
+            <h1>¿Cuál es tu favorito?</h1>
+            <p>Selecciona el videojuego que más te guste de cada par</p>
+            <div class="stats">
+                Comparaciones: <span id="comparisons">0</span> | Quedan: <span id="remaining">15</span> juegos
+            </div>
+        </div>
+        <button class="btn-logout" onclick="location.href='login.html'">→ Iniciar Sesión</button>
+    </header>
+
+    <main class="game-pair">
+        <div class="game-card">
+            <img src="https://via.placeholder.com/400x600?text=Medieval+Warfare" alt="Medieval Warfare">
+            <div class="game-info">
+                <h3>Medieval Warfare</h3>
+                <span class="year">2022</span>
+                <div class="tags">
+                    <span class="tag">Estrategia</span>
+                    <span class="tag">Histórico</span>
+                    <span class="tag">Multijugador</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="game-card">
+            <img src="https://via.placeholder.com/400x600?text=Dragon's+Legacy" alt="Dragon's Legacy">
+            <div class="game-info">
+                <h3>Dragon's Legacy</h3>
+                <span class="year">2021</span>
+                <div class="tags">
+                    <span class="tag">RPG</span>
+                    <span class="tag">Fantasía</span>
+                    <span class="tag">Acción</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 GameRank - Elige tu favorito, uno a uno.</p>
+    </footer>
+
+    <script>
+        // Simulación de contador (puedes conectarlo con backend después)
+        let comparisons = 0;
+        let remaining = 15;
+
+        document.querySelector('.game-card').addEventListener('click', () => {
+            comparisons++;
+            remaining--;
+            document.getElementById('comparisons').textContent = comparisons;
+            document.getElementById('remaining').textContent = remaining;
+
+            if (remaining <= 0) {
+                alert("¡Felicidades! Has terminado todas las comparaciones.");
+            }
+        });
+
+        document.querySelectorAll('.game-card')[1].addEventListener('click', () => {
+            comparisons++;
+            remaining--;
+            document.getElementById('comparisons').textContent = comparisons;
+            document.getElementById('remaining').textContent = remaining;
+
+            if (remaining <= 0) {
+                alert("¡Felicidades! Has terminado todas las comparaciones.");
+            }
+        });
+    </script>
+</body>
+</html>

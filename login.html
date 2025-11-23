@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body class="login-bg">
+    <div class="login-container">
+        <h2>🎮 Bienvenido a GameRank</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" required placeholder="Tu nombre de usuario">
+            </div>
+            <div class="input-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" required placeholder="Tu contraseña">
+            </div>
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </form>
+        <p class="register-link">¿No tienes cuenta? <a href="#">Regístrate</a></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulamos un login exitoso (en producción usarías backend)
+            const username = document.getElementById('username').value; 
+            if (username.trim() !== '') {
+                window.location.href = 'main.html';
+            } else {
+                alert('Por favor, ingresa un usuario');
+            }
+        });
+    </script>
+</body>
+</html>
